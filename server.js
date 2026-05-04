@@ -35,57 +35,7 @@ async function writeJobs(jobs) {
 }
 
 function seedJobs() {
-  const today = new Date();
-  const iso = (offset) => {
-    const date = new Date(today);
-    date.setDate(today.getDate() + offset);
-    return date.toISOString().slice(0, 10);
-  };
-
-  return [
-    {
-      id: randomUUID(),
-      company: "Northstar Labs",
-      role: "Junior Full Stack Developer",
-      location: "Bengaluru, Hybrid",
-      stage: "Interview",
-      priority: "High",
-      appliedDate: iso(-8),
-      nextAction: "Prepare API design examples",
-      nextActionDate: iso(2),
-      notes: "Recruiter liked the project-first portfolio angle.",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    },
-    {
-      id: randomUUID(),
-      company: "Finleaf",
-      role: "Software Engineer Intern",
-      location: "Remote",
-      stage: "Screening",
-      priority: "Medium",
-      appliedDate: iso(-4),
-      nextAction: "Send availability for phone screen",
-      nextActionDate: iso(1),
-      notes: "Emphasize React, REST APIs, and ownership.",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    },
-    {
-      id: randomUUID(),
-      company: "BrightDesk",
-      role: "Frontend Developer",
-      location: "Pune",
-      stage: "Applied",
-      priority: "Low",
-      appliedDate: iso(-1),
-      nextAction: "Follow up with portfolio link",
-      nextActionDate: iso(6),
-      notes: "Strong design systems role; highlight UI polish.",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    }
-  ];
+  return [];
 }
 
 function normalize(value) {
