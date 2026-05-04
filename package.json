@@ -1,0 +1,24 @@
+{
+  "name": "career-pulse",
+  "version": "1.0.0",
+  "description": "A full-stack job application tracker with an Express API and polished browser UI.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "full-stack",
+    "express",
+    "job-tracker",
+    "portfolio"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

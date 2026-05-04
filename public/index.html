@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Career Pulse</p>
+          </div>
+          <button class="primary-action" id="newJobButton" type="button">
+            <span aria-hidden="true">+</span>
+            Add application
+          </button>
+        </header>
+
+        <section class="metrics" aria-label="Application metrics">
+          <article class="metric">
+            <span>Total</span>
+            <strong id="totalMetric">0</strong>
+          </article>
+          <article class="metric">
+            <span>Active</span>
+            <strong id="activeMetric">0</strong>
+          </article>
+          <article class="metric">
+            <span>Interviews</span>
+            <strong id="interviewMetric">0</strong>
+          </article>
+          <article class="metric">
+            <span>Offers</span>
+            <strong id="offerMetric">0</strong>
+          </article>
+        </section>
+
+        <section class="controls" aria-label="Filters">
+          <label class="search">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Company, role, notes..." />
+          </label>
+          <label>
+            <span>Stage</span>
+            <select id="stageFilter">
+              <option value="">All stages</option>
+            </select>
+          </label>
+          <label>
+            <span>Priority</span>
+            <select id="priorityFilter">
+              <option value="">All priorities</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="content-grid">
+          <section class="pipeline" aria-label="Applications">
+            <div class="section-heading">
+              <h2>Applications</h2>
+              <p id="resultCount">0 roles</p>
+            </div>
+            <div class="job-list" id="jobList"></div>
+          </section>
+
+          <aside class="insights" aria-label="Insights">
+            <div class="section-heading">
+              <h2>Pipeline</h2>
+              <p>Stage mix</p>
+            </div>
+            <div class="stage-bars" id="stageBars"></div>
+
+            <div class="section-heading next-actions-heading">
+              <h2>Next actions</h2>
+              <p>Closest first</p>
+            </div>
+            <div class="next-actions" id="nextActions"></div>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="jobDialog">
+      <form id="jobForm">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Application</p>
+            <h2 id="dialogTitle">Add application</h2>
+          </div>
+          <button class="icon-button" id="closeDialogButton" type="button" aria-label="Close">x</button>
+        </div>
+
+        <input id="jobId" type="hidden" />
+        <div class="form-grid">
+          <label>
+            <span>Company</span>
+            <input id="companyInput" required />
+          </label>
+          <label>
+            <span>Role</span>
+            <input id="roleInput" required />
+          </label>
+          <label>
+            <span>Location</span>
+            <input id="locationInput" placeholder="Remote, city, or hybrid" />
+          </label>
+          <label>
+            <span>Applied date</span>
+            <input id="appliedDateInput" type="date" required />
+          </label>
+          <label>
+            <span>Stage</span>
+            <select id="stageInput"></select>
+          </label>
+          <label>
+            <span>Priority</span>
+            <select id="priorityInput"></select>
+          </label>
+          <label>
+            <span>Next action</span>
+            <input id="nextActionInput" placeholder="Follow up, prepare, send resume..." />
+          </label>
+          <label>
+            <span>Next action date</span>
+            <input id="nextActionDateInput" type="date" />
+          </label>
+        </div>
+        <label class="notes-field">
+          <span>Notes</span>
+          <textarea id="notesInput" rows="4" placeholder="Recruiter notes, interview prep, or links"></textarea>
+        </label>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="secondary-action" id="deleteButton" type="button">Delete</button>
+          <button class="primary-action" type="submit">Save application</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
